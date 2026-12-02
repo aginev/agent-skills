@@ -19,6 +19,7 @@ npx skills add aginev/agent-skills
 | [`commit`](skills/commit/SKILL.md) | Split the working-tree changes into small, logical git commits, show the plan, and commit only after the user confirms. |
 | [`critically-evaluate`](skills/critically-evaluate/SKILL.md) | Get an adversarial second opinion on a design doc, ADR, RFC, spec, or plan by running OpenAI's Codex CLI against it, then having Claude critically review Codex's feedback point by point. |
 | [`game-bitmap-font`](skills/game-bitmap-font/SKILL.md) | Create and refine game bitmap fonts matched to a game's style and screenshot, including a BMFont descriptor, transparent PNG atlas, and visual preview. |
+| [`prd`](skills/prd/SKILL.md) | Write or update a product requirements document (PRD) for a feature through a one-question-at-a-time interview, with prototypes and an optional task split. |
 
 ## Structure
 
@@ -26,6 +27,8 @@ npx skills add aginev/agent-skills
 skills/
   <skill-name>/
     SKILL.md        # frontmatter + instructions
+    references/     # optional: templates and docs the skill reads on demand
+    evals/          # optional: evals.json with test prompts and assertions
 ```
 
 ## Adding a skill
