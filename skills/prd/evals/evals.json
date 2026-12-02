@@ -1,0 +1,41 @@
+{
+  "skill_name": "prd",
+  "evals": [
+    {
+      "id": 1,
+      "name": "record-notes",
+      "prompt": "Start a new PRD for internal notes on a customer record in an admin app. PRD only, no tasks file. This is a non-interactive run: do not wait for answers. For each interview question, take your recommended answer. Approve the outline yourself, then write the file.",
+      "expected_output": "docs/prd/<slug>/<slug>.prd.md exists, written in short active-voice sentences.",
+      "assertions": [
+        "The file is at docs/prd/<slug>/<slug>.prd.md.",
+        "The header has a Status line with Created and Updated dates.",
+        "Goals and non-goals has Success measures, each with a number or a check.",
+        "Sections in template order: Overview, Goals and non-goals, Access, a Notes screen section, Validation rules, Stored data, Future improvements.",
+        "Access names at least one permission and says what a user without it sees.",
+        "Validation rules is a table with Rule, Level (Error or Warning) and Message columns.",
+        "Stored data has a JSON example with realistic values and field notes.",
+        "Every default and limit has a number.",
+        "Decisions taken without the user are marked (assumption) or listed in Open questions.",
+        "No tasks file is written."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "announcements-page",
+      "prompt": "Write a PRD for a public announcements page with an admin editor, then split it into tasks. This is a non-interactive run: do not wait for answers. For each interview question, take your recommended answer. Approve the outline and the PRD yourself, then write both files.",
+      "expected_output": "docs/prd/<slug>/<slug>.prd.md and docs/prd/<slug>/<slug>.tasks.md exist.",
+      "assertions": [
+        "The PRD has one section for the public page and one for the admin editor.",
+        "The tasks file links to <slug>.prd.md with a relative path.",
+        "The tasks file has a dependency diagram, with T0 as the only root.",
+        "T0 covers contracts only: types, schemas, tables and migration, no behaviour.",
+        "The tasks file has an 'Existing code to reuse or know about' section.",
+        "Every task ends with a 'Done when:' line that someone can verify.",
+        "A Progress list has one unchecked box for each task.",
+        "Wave 2 tasks list their dependencies with 'Needs:'."
+      ],
+      "files": []
+    }
+  ]
+}
